@@ -1,11 +1,10 @@
 <script>
 	import {page} from '$app/stores'
 	import {onMount} from 'svelte'
+	import {getSelectionIndices, navigateWithUpdatedUrl} from '$lib/utils/urlAccess'
 
 	import Select from './Select.svelte'
 	import SearchInput from './SearchInput.svelte'
-	import {getSelectionIndices, navigateWithUpdatedUrl} from '$lib/utils/urlAccess'
-	export const ssr = false
 
 	export let campaigns = []
 	export let categories = []
