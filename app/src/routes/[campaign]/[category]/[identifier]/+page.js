@@ -2,8 +2,6 @@ import { error } from "@sveltejs/kit"
 
 import { getPost } from "../../../../lib/utils/sanity.js"
 
-export const ssr = false
-
 export const load = async ({ params }) => {
   const { campaign, category, identifier } = params
   if (campaign && category && identifier) {

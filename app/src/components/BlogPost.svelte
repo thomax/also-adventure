@@ -1,6 +1,7 @@
 <script>
 	import {PortableText} from '@portabletext/svelte'
-	import {formatDate} from '$lib/utils'
+	import {formatDate, toExcerpt} from '$lib/utils'
+	import OpenGraph from './OpenGraph.svelte'
 	import {urlFor} from '$lib/utils/image'
 	import editIcon from '$lib/assets/icons8-edit-64.png'
 	import PortableTextImage from './PortableTextImage.svelte'
@@ -14,18 +15,12 @@
 	}
 </script>
 
-<svelte:head>
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://alsoadventure.org" />
-	<meta property="og:site_name" content="Also, adventure" />
-	<meta property="og:locale" content="nb_NO" />
-	<meta property="og:title" content={data.title || 'Also, adventure'} />
-	<meta
-		property="og:image"
-		content={data.mainImage ? urlFor(data.mainImage).width(300).url() : ''}
-	/>
-	<meta property="og:image:alt" content={data.title || 'Also, adventure'} />
-</svelte:head>
+<OpenGraph
+	title={data.title ? `${data.title} – Also, adventure` : 'Also, adventure'}
+	description={toExcerpt(data.body) || undefined}
+	image={data.mainImage}
+	type={data._type}
+/>
 
 <section class="post">
 	{#if data.mainImage}

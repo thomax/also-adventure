@@ -101,7 +101,7 @@ export async function getPost(options = {}) {
     ][0]{
       ...,
       "slug": slug.current,
-      category->{title},
+      category->,
       campaign->{title, "slug": slug.current},
       authors[]->{name},
       body[]{
