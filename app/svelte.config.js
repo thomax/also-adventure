@@ -1,5 +1,5 @@
 import adapter from '@sveltejs/adapter-vercel'
-import {vitePreprocess} from '@sveltejs/vite-plugin-svelte'
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -12,7 +12,7 @@ const config = {
 		// See https://kit.svelte.dev/docs/adapters for more information about adapters.
 		adapter: adapter({
 			// Extend the timeout for serverless functions to 60 seconds
-			runtime: 'nodejs20.x', // Specify the runtime version
+			runtime: 'nodejs24.x', // Specify the runtime version
 			maxDuration: 60 // Set the maximum duration to 60 seconds
 		})
 	}
