@@ -20,10 +20,15 @@
 		campaignUrl = `/?campaign=${data.campaign.slug}`
 		categoryUrl = `${campaignUrl}&category=${data.category.title.toLowerCase()}`
 	}
+
+	// e.g. "Jegerlogen / session / Beth på hjemmebane - 12"
+	$: ogTitle =
+		[data.campaign?.title, data.category?.singular, data.title].filter(Boolean).join(' / ') +
+		(Number.isInteger(data.order) ? ` - ${data.order}` : '')
 </script>
 
 <OpenGraph
-	title="{data.title} – Also, adventure"
+	title={ogTitle}
 	description={toExcerpt(data.body) || undefined}
 	image={data.mainImage}
 	type={data.category?.singular || data._type}
